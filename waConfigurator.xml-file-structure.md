@@ -71,6 +71,7 @@ It can be anything you want - title for some section in html page, value of vari
 * **type** - input type, one of 'text','textarea', 'select','checkbox'
 * **width**, **height** - obvious attributes. Can be just a number (width="200") or full css attribute: width="90%", height="60px". Simple number will be postfixed with "px".
 * **options** has a meaning only for "select" input var, and should contain a set of pairs "value=text", delimited with ";".
+* **default** is optional default (initial) value for this variable.
 
 Below is an example of variable with "select" type :
 
@@ -91,5 +92,24 @@ Section **plugintype** has a following attributes and sub-sections:
 * **basename** attribute is a unique name (id) for this kind of plugin (or module, or landing page or whatelse). Mandatory field.
 * **title** attribute is a short title that yoo'll see in "plugin type" select field on designer form. If omitted or empty, baasename will be used as title.
 * **src** attibute defines a zip file taht contains all template files. If zip file name is exactly equal to "basename" plus ".zip", it can be omitted. 
+
   **Attention**: if needed zip file is missed, plugin generation will fail, i think it's clear. All zip files must be placed in one folder with waPluginator.php
-* **colorschemes** should be added if predefined color schemes used it this type of plugin. See details about [color schemes](color_schemes).
+* **colorschemes** : attribute should be added if predefined color schemes used it this type of plugin. See details about [color schemes](color_schemes).
+* **files** : this section contains specific parameters for generating output files from template sources. It can be needed in non-standard cases.
+**  example 1: you want to generate PHP file with "plugin id" in filename: {myplugin}.php and template for it is a "main.php" inside your zip. Then do the next:
+```xml
+    <file name="../%plugin%.php" src="main.php" />
+```
+So, "src" defines what template file is used, and "name" is a "target" filename, where you can use macro "%plugin%" for a your plugin id.
+** example 2: you need "conditional" generating depending on enterd variable value - then add an attribute "makeif":
+```xml
+    <file name="html/edit-params.htm" src="html/edit-params.htm" makeif="make_forms"/>
+```
+So, if you have a checkbox var "make_forms", file html/edit-params.htm will created only if you checked "make_forms" checkbox.
+
+You don't have to define such a "file" block for EVERY file in your zip. All "unspecified" files from zip archive will be
+processed in standard manner: 
+
+1. preprocessed by CodePreproxessor (handling #IF .. #ELSE ... #ENDIF, #SWITCH ... #CASE operators)
+2. complied if their file extension matches to one of registered file "compilers" ( see about [compilers](compilers) )
+3. saved to output folder (subfolder, if source file is in subfolder in zip), with the same filename.
