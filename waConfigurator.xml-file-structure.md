@@ -115,4 +115,4 @@ processed in standard manner:
 
 1. preprocessed by CodePreprocessor (handling #IF .. #ELSE ... #ENDIF, #SWITCH ... #CASE operators)
 2. compiled if their file extension matches one of registered file "compilers" ( see about [compilers](compilers) )
-3. saved to output folder (subfolder, if source file is in subfolder in zip), with the same filename.
+3. saved to output folder (subfolder, if source file is in subfolder in zip), with the same filename (if compiler used,final extension can be changed: for example **scss** will become **css**).
