@@ -82,18 +82,19 @@ Below is an example of variable with "select" type :
 ## templates
 
 Section **templates** contains definitions of all registered "templates"
-(wich can define anything - plugin for a web application, or a landing page name ...)
-Every subsection **template** is a definition of one template files set.
+(wich can define anything - plugin for a web application, complete landing page etc.)
+Every subsection **template** is a definition of one template.
 
 ## template
 
 Section **template** has a following attributes and sub-sections:
 
-* **basename** attribute is a unique name (id) for this kind of template (or module, or landing page or whatelse). Mandatory field.
-* **title** attribute is a short title that yoo'll see in "template type" select field on designer form. If omitted or empty, baasename will be used as title.
-* **src** attibute defines a zip file taht contains all template files. If zip file name is exactly equal to "basename" plus ".zip", it can be omitted.
+* **basename** attribute is a unique name (id) for this kind of template. Mandatory field.
+* **title** attribute is a short title that yoo'll see in "template type" select field on designer form. If omitted or empty, **basename** will be used as title.
+* **src** attibute defines a zip file that contains all template files. If zip file name is exactly equal to "basename" plus ".zip", it can be omitted.
 
-  **Attention**: if needed zip file is missed, generation will fail, i think it's clear. All zip files must be placed in one folder with waPluginator.php
+  **Attention**: if defined zip file is missed, generation will obviously fail. All zip files must be placed in one folder with waPluginator.php
+  (if you want, you can place some of them in subfolder and add it's name in `src="subfolder/myfilename.zip"`)
 * **colorschemes** : attribute should be added if predefined color schemes used it this template. See details about [color schemes](color_schemes).
 * **files** : this section contains specific parameters for generating output files from template sources. It can be needed in non-standard cases.
 
