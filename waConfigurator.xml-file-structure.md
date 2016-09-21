@@ -96,7 +96,8 @@ Section **template** has a following attributes and sub-sections:
   **Attention**: if needed zip file is missed, generation will fail, i think it's clear. All zip files must be placed in one folder with waPluginator.php
 * **colorschemes** : attribute should be added if predefined color schemes used it this template. See details about [color schemes](color_schemes).
 * **files** : this section contains specific parameters for generating output files from template sources. It can be needed in non-standard cases.
-**  example 1: you want to generate PHP file with "template id" in filename: {mymodule}.php and template file for it is a "main.php" inside your zip. Then do the next:
+
+**  example 1: you want to generate PHP file with "template id" in filename: {mymodule}.php and template file for it is a "main.php" inside your zip. Then do this:
 ```xml
     <file name="../%moduleid%.php" src="main.php" />
 ```
