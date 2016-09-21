@@ -103,7 +103,7 @@ Section **template** has a following attributes and sub-sections:
 ```
 So, "src" defines what template file is used, and "name" is a "target" filename, where you can use macro "%moduleid%" for real module id.
 
-** example 2**: you need "conditional" generating depending on entered variable value - then add an attribute "makeif":
+**example 2**: you need "conditional" generating depending on entered variable value - then add an attribute "makeif":
 ```xml
     <file name="html/edit-params.htm" src="html/edit-params.htm" makeif="make_forms"/>
 ```
