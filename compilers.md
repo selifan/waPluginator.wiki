@@ -13,6 +13,11 @@ They can be activated explicitly by you or just by calling method:
 
 `waPluginator::addStdCompilers()`
 
+waPluginator will use `include_once("scssphp/scss.inc.php")` for scss compiler, and 
+`include_once("lessc.inc.php")` for a less compiler, so you have to place them in one of directories
+listed in  **include_path** in your php.ini. 
+OR you can call your own "include()" operator before executing `waPluginator::addStdCompilers()`.
+
 To attach any other compiler, you have to find a php library for that organized as a class
 with a method that has one parameter for passing text body and returns compiled result as a multiline body.
 In case of errors in source code it should raise exception, so waPluginator catches it and shows error message.
