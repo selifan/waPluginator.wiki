@@ -86,13 +86,10 @@ Every subsection **plugintype** is a definition of one template files set.
 
 ## plugintype
 
-Section **plugintype" has a following attributes and sub-sections:
+Section **plugintype** has a following attributes and sub-sections:
 
 * **basename** attribute is a unique name (id) for this kind of plugin (or module, or landing page or whatelse). Mandatory field.
 * **title** attribute is a short title that yoo'll see in "plugin type" select field on designer form. If omitted or empty, baasename will be used as title.
 * **src** attibute defines a zip file taht contains all template files. If zip file name is exactly equal to "basename" plus ".zip", it can be omitted. 
   **Attention**: if needed zip file is missed, plugin generation will fail, i think it's clear. All zip files must be placed in one folder with waPluginator.php
 * **colorschemes** should be added if predefined color schemes used it this type of plugin. See details about [color schemes](color_schemes).
-
-
-
