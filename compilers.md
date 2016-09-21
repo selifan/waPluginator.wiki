@@ -15,7 +15,7 @@ They can be activated explicitly by you or just by calling method:
 
 To attach any other compiler, you have to find a php library for that organized as a class
 with a method that has one parameter for passing text body and returns compiled result as a multiline body.
-In case of errors in source code it should raise exception, so waPluginator catches it and shoes error text.
+In case of errors in source code it should raise exception, so waPluginator catches it and shows error message.
 
 ## Attaching source compiler
 To attach a compiler, call a method :
