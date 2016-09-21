@@ -30,9 +30,9 @@ To attach a compiler, call a method :
 Parameters are:
 
 * **$ext** is a source file extension ('scss' for example)
-* $compobj is an object (instance) of compiler class
-* $funcName - name of compiling method (for example, 'compile')
-* $outext - file extension for output file ('css' for scss, less)
+* **$compobj** is an object (instance) of compiler class
+* **$funcName** - name of compiling method (for example, 'compile')
+* **$outext** - file extension for output file ('css' for scss, less)
 
 After registering new compiler, all files having registered extension, will be passed to it.
 
