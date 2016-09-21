@@ -65,7 +65,7 @@ It can be anything you want - title for some section in html page, value of vari
 
 ## var
 
- Every var defintion has a following parameters:
+ Every var definition has a following parameters:
 
 * **name** - unique variable name. If you name it "myvar", every "%myvar%" macro  in your template files will be replaced by value entered in this var in designer form.
 * **type** - input type, one of 'text','textarea', 'select','checkbox'
