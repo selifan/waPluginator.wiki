@@ -24,42 +24,42 @@ Here is an example of main configuration file waPluginator.xml :
      </varset>
    </varsets>
 
-   <plugintypes>
+   <templates>
 
-     <plugin basename="std" title="Simple Plugin Stub">
+     <template basename="std" title="Simple Plugin Stub">
        <files>
-         <file name="../%plugin%.php" src="main.php" />
+         <file name="../%moduleid%.php" src="main.php" />
          <file name="backend.php" src="backend.php" makeif="create_backend"/>
-         <file name="%plugin%.js" src="std.js" makeif="create_js" />
+         <file name="%moduleid%.js" src="std.js" makeif="create_js" />
        </files>
        <vars>
          <var name="create_backend" type="checkbox" label="Generate  backend" default="0" />
          <var name="create_js" type="checkbox" label="Generate  js module" default="0" />
        </vars>
-     </plugin>
+     </template>
 
-     <plugin basename="landing_dl" title="Landing:download page" colorschemes="1" src="landing-dl.zip">
+     <template basename="landing_dl" title="Landing:download page" colorschemes="1" src="landing-dl.zip">
        <vars>
          <usevarset>landing</usevarset>
          <usevarset>textblocks</usevarset>
          <var name="btn_enternow" type="text" width="200" label="[Enter] Button text" default="Yes, I want it!"  />
        </vars>
-     </plugin>
+     </template>
 
-   </plugintypes>
+   </templates>
 
 </config>
 ```
 As you can see, there is a few separated sections:
 * `credits` contains information about author. This section is optional.
-* `varsets` : this is a section where you define "blocks" of variables that can be attached to any of plugin parameters set.
-  See in example: we have to varsets: "landing" and "textblocks", and both of them included in plugin type called "landing_dl",
-  in special tag `usevarset`. This is optional section - you can describe manually every var in each plugin definition.
-* `plugintypes` is the main section, it contains all plugins definitions.
+* `varsets` : this is a section where you define "blocks" of variables that can be attached to any of template parameters set.
+  See in example: we have to varsets: "landing" and "textblocks", and both of them included in template type called "landing_dl",
+  in special tag `usevarset`. This is optional section - you can describe manually every var in each template definition.
+* `templates` is the main section, it contains all templates definitions.
 
 ## varset
 
-Each varset must have a unique id and at least one defined variable (`var` block). Every "var" is a definition of one 
+Each varset must have a unique id and at least one defined variable (`var` block). Every "var" is a definition of one
 variable - it will create input field in designer form, where you will put data specific for module to be generated.
 It can be anything you want - title for some section in html page, value of variable in PHP code, color or thickness value for css/scss/less files etc.
 
@@ -79,37 +79,37 @@ Below is an example of variable with "select" type :
     <var name="currency" type="select" label="Main Currency" options="EUR=Euros;USD=US Dollars" />
 ```
 
-## plugintypes
+## templates
 
-Section **plugintypes** contains definitions of all registered "plugin" types 
-("plugin" is just a entity name for a set of template files, there are no limitations how you use it)
-Every subsection **plugintype** is a definition of one template files set. 
+Section **templates** contains definitions of all registered "templates"
+(wich can define anything - plugin for a web application, or a landing page name ...)
+Every subsection **template** is a definition of one template files set.
 
-## plugintype
+## template
 
-Section **plugintype** has a following attributes and sub-sections:
+Section **template** has a following attributes and sub-sections:
 
-* **basename** attribute is a unique name (id) for this kind of plugin (or module, or landing page or whatelse). Mandatory field.
-* **title** attribute is a short title that yoo'll see in "plugin type" select field on designer form. If omitted or empty, baasename will be used as title.
-* **src** attibute defines a zip file taht contains all template files. If zip file name is exactly equal to "basename" plus ".zip", it can be omitted. 
+* **basename** attribute is a unique name (id) for this kind of template (or module, or landing page or whatelse). Mandatory field.
+* **title** attribute is a short title that yoo'll see in "template type" select field on designer form. If omitted or empty, baasename will be used as title.
+* **src** attibute defines a zip file taht contains all template files. If zip file name is exactly equal to "basename" plus ".zip", it can be omitted.
 
-  **Attention**: if needed zip file is missed, plugin generation will fail, i think it's clear. All zip files must be placed in one folder with waPluginator.php
-* **colorschemes** : attribute should be added if predefined color schemes used it this type of plugin. See details about [color schemes](color_schemes).
+  **Attention**: if needed zip file is missed, generation will fail, i think it's clear. All zip files must be placed in one folder with waPluginator.php
+* **colorschemes** : attribute should be added if predefined color schemes used it this template. See details about [color schemes](color_schemes).
 * **files** : this section contains specific parameters for generating output files from template sources. It can be needed in non-standard cases.
-**  example 1: you want to generate PHP file with "plugin id" in filename: {myplugin}.php and template for it is a "main.php" inside your zip. Then do the next:
+**  example 1: you want to generate PHP file with "template id" in filename: {mymodule}.php and template file for it is a "main.php" inside your zip. Then do the next:
 ```xml
-    <file name="../%plugin%.php" src="main.php" />
+    <file name="../%moduleid%.php" src="main.php" />
 ```
-So, "src" defines what template file is used, and "name" is a "target" filename, where you can use macro "%plugin%" for a your plugin id.
-** example 2: you need "conditional" generating depending on enterd variable value - then add an attribute "makeif":
+So, "src" defines what template file is used, and "name" is a "target" filename, where you can use macro "%moduleid%" for real module id.
+** example 2: you need "conditional" generating depending on entered variable value - then add an attribute "makeif":
 ```xml
     <file name="html/edit-params.htm" src="html/edit-params.htm" makeif="make_forms"/>
 ```
-So, if you have a checkbox var "make_forms", file html/edit-params.htm will created only if you checked "make_forms" checkbox.
+Here, if should have a checkbox variable "make_forms", and file "html/edit-params.htm" will be created only if you checked "make_forms" checkbox.
 
-You don't have to define such a "file" block for EVERY file in your zip. All "unspecified" files from zip archive will be
-processed in standard manner: 
+You don't have to define such a "file" block for EVERY file in your zip archive. All "unspecified" files from zip will be
+processed in standard manner:
 
-1. preprocessed by CodePreproxessor (handling #IF .. #ELSE ... #ENDIF, #SWITCH ... #CASE operators)
-2. complied if their file extension matches to one of registered file "compilers" ( see about [compilers](compilers) )
+1. preprocessed by CodePreprocessor (handling #IF .. #ELSE ... #ENDIF, #SWITCH ... #CASE operators)
+2. compiled if their file extension matches one of registered file "compilers" ( see about [compilers](compilers) )
 3. saved to output folder (subfolder, if source file is in subfolder in zip), with the same filename.
