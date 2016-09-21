@@ -99,17 +99,17 @@ Section **template** has a following attributes and sub-sections:
 
 **example 1**: you want to generate PHP file with "template id" in filename: {mymodule}.php and template file for it is a "main.php" inside your zip. Then do this:
 ```xml
-    <file name="../%moduleid%.php" src="main.php" />
+  <file name="../%moduleid%.php" src="main.php" />
 ```
 So, "src" defines what template file is used, and "name" is a "target" filename, where you can use macro "%moduleid%" for real module id.
 
 **example 2**: you need "conditional" generating depending on entered variable value - then add an attribute "makeif":
 ```xml
-    <file name="html/edit-params.htm" src="html/edit-params.htm" makeif="make_forms"/>
+  <file name="html/edit-params.htm" src="html/edit-params.htm" makeif="make_forms"/>
 ```
-Here, if should have a checkbox variable "make_forms", and file "html/edit-params.htm" will be created only if you checked "make_forms" checkbox.
+In this case you should define a checkbox variable "make_forms", so the file "html/edit-params.htm" will be created only if you checked "make_forms" checkbox.
 
-You don't have to define such a "file" block for EVERY file in your zip archive. All "unspecified" files from zip will be
+You don't have to define such a "file" block for every file in your zip archive - ibky for "specific" cases. All "ordinary" files from zip will be
 processed in standard manner:
 
 1. preprocessed by CodePreprocessor (handling #IF .. #ELSE ... #ENDIF, #SWITCH ... #CASE operators)
