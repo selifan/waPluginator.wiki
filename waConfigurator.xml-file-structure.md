@@ -61,19 +61,38 @@ As you can see, there is a few separated sections:
 
 Each varset must have a unique id and at least one defined variable (`var` block). Every "var" is a definition of one 
 variable - it will create input field in designer form, where you will put data specific for module to be generated.
-It can be anything you want - title for some section in html page, value of variablew in PHP code, color or thickness value for css/scss/less files etc.
+It can be anything you want - title for some section in html page, value of variable in PHP code, color or thickness value for css/scss/less files etc.
 
 ## var
 
  Every var defintion has a following parameters:
 
-* `name` - unique variable name. If you name it "myvar", every "%myvar%" macro  in your template files will be replaced by value entered in this var in designer form.
-* `type` - input type, one of 'text','textarea', 'select','checkbox'
-* `width`, `height` - obvious attributes. Can be just a number (width="200") or full css attribute: width="90%", height="60px". Simple number will be postfixed with "px".
-* `options` has a meaning only for "select" input var, and should contain a set of pairs "value=text", delimited with ";".
+* **name** - unique variable name. If you name it "myvar", every "%myvar%" macro  in your template files will be replaced by value entered in this var in designer form.
+* **type** - input type, one of 'text','textarea', 'select','checkbox'
+* **width**, **height** - obvious attributes. Can be just a number (width="200") or full css attribute: width="90%", height="60px". Simple number will be postfixed with "px".
+* **options** has a meaning only for "select" input var, and should contain a set of pairs "value=text", delimited with ";".
 
 Below is an example of variable with "select" type :
 
 ```xml
     <var name="currency" type="select" label="Main Currency" options="EUR=Euros;USD=US Dollars" />
 ```
+
+## plugintypes
+
+Section **plugintypes** contains definitions of all registered "plugin" types 
+("plugin" is just a entity name for a set of template files, there are no limitations how you use it)
+Every subsection **plugintype** is a definition of one template files set. 
+
+## plugintype
+
+Section **plugintype" has a following attributes and sub-sections:
+
+* **basename** attribute is a unique name (id) for this kind of plugin (or module, or landing page or whatelse). Mandatory field.
+* **title** attribute is a short title that yoo'll see in "plugin type" select field on designer form. If omitted or empty, baasename will be used as title.
+* **src** attibute defines a zip file taht contains all template files. If zip file name is exactly equal to "basename" plus ".zip", it can be omitted. 
+  **Attention**: if needed zip file is missed, plugin generation will fail, i think it's clear. All zip files must be placed in one folder with waPluginator.php
+* **colorschemes** should be added if predefined color schemes used it this type of plugin. See details about [color schemes](color_schemes).
+
+
+
