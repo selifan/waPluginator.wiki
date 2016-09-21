@@ -110,7 +110,7 @@ So, "src" defines what template file is used, and "name" is a "target" filename,
 ```
 In this case you should define a checkbox variable "make_forms", so the file "html/edit-params.htm" will be created only if you checked "make_forms" checkbox.
 
-You don't have to define such a "file" block for every file in your zip archive - ibky for "specific" cases. All "ordinary" files from zip will be
+You don't have to define such a "file" block for every file in your zip archive - just for "specific" cases. All "ordinary" files from zip will be
 processed in standard manner:
 
 1. preprocessed by CodePreprocessor (handling #IF .. #ELSE ... #ENDIF, #SWITCH ... #CASE operators)
