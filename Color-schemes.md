@@ -1,10 +1,10 @@
 # Color schemes
 
-You can use predefined color scheme in any template/ Setting attribute `colorschemes="1"` in template tag wil turn on
-select box for choosing desired color scheme when you select this template in designer form.
+You can use predefined color scheme in any template.
 
-Color scheme definitions defined in `colorSchemes.xml` file.
-Here is it's syntax.
+Setting attribute `colorschemes="1"` in template tag wil turn on select box for choosing desired color scheme for this template.
+
+Color scheme definitions defined in `colorSchemes.xml` file. Here is it's syntax.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -37,4 +37,4 @@ Here is it's syntax.
 Each "colorset" must have a unique id and the same color names defined (in our case - **main_color**, **main_bg** and **color_h1**)
 So when you select template with enabled "colorschemes", a select box "Color scheme" with options "blue","GreenGrass" and "black-and-orange" will be shown.
 
-And when you select? say, "black-and-orange", preprocessor will substitute all macros "%main_color%" in template files with "orange" value, and so on.
+And when you select, for example, "black-and-orange", preprocessor will substitute all macros "%main_color%" in template files with "orange" value, and so on.
