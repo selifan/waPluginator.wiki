@@ -34,7 +34,8 @@ Color scheme definitions defined in `colorSchemes.xml` file. Here is it's syntax
 
 ```
 
-Each "colorset" must have a unique id and the same color names defined (in our case - **main_color**, **main_bg** and **color_h1**)
-So when you select template with enabled "colorschemes", a select box "Color scheme" with options "blue","GreenGrass" and "black-and-orange" will be shown.
+Each "colorset" must have a unique id and the same color names defined (in our case - **main_color**, **main_bg** and **color_h1**).
+
+When you select template with enabled "colorschemes", a select box "Color scheme" with options "blue","GreenGrass" and "black-and-orange" will be shown.
 
 And when you select, for example, "black-and-orange", preprocessor will substitute all macros "%main_color%" in template files with "orange" value, and so on.
