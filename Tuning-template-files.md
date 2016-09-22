@@ -1,7 +1,7 @@
 # Tuning template files
 
 When you constructed (or found in internet) ready-to-use landing page or other collection of html,css/scss/less,js etc. files,
-you need to prepare some of source files for preprocessing, by placing macros in place of text blocks, titles, colr values in css and so on.
+you need to prepare some of them for preprocessing, by placing macros in place of text blocks, titles, color values in css and so on.
 Then you can pack all of them in zip file or just place in subdirectory of waPluginator folder.
 
 ## Example 1.
@@ -37,9 +37,9 @@ We have a sccs file (SASS source that should be compiled to css). In our templat
 to be placed as "sccs variables" to be processed later by scss compiler. 
 
 ```css
-$main_color: {main_color};
-$main_bg : {main_bg};
-$color_h1 : {color_h1};
+$main_color: %main_color%;
+$main_bg : %main_bg%;
+$color_h1 : %color_h1%;
 ...
 body {
 	height: 100%;
@@ -54,5 +54,10 @@ h1{
  color: $color_h1;
 }
 ```
+What will happen whith this scss code:
 
+1. First, macros %main_color%, %main_bg%,  %color_h1% will be substituted by color codes from chosen "color schema"
+(And of cource, all other %var_name% macros that defined in your "vars" will be handled too !)
+2. As this template file has a "scss" extension, next action will be a compiling by SCSS compiler attached to program.
+3. Final text content will be saved to output file (with extension .css)
 
