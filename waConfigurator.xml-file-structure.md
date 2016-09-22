@@ -91,7 +91,10 @@ Section **template** has a following attributes and sub-sections:
 
 * **basename** attribute is a unique name (id) for this kind of template. Mandatory field.
 * **title** attribute is a short title that yoo'll see in "template type" select field on designer form. If omitted or empty, **basename** will be used as title.
-* **src** attibute defines a zip file that contains all template files. If zip file name is exactly equal to "basename" plus ".zip", it can be omitted.
+* **src** attibute defines a zip file (or subdirectory name) that contains all template files. If zip file name is exactly equal to "basename" plus ".zip" (or subfolder named exactly as "basename), it can be omitted.
+
+If "src" attrubute omitted, program first checks for "{basename}.zip file, and if it does not exist, looks for subdirectory {basename} in waPluginator directory.
+
 
   **Attention**: if defined zip file is missed, generation will obviously fail. All zip files must be placed in one folder with waPluginator.php
   (if you want, you can place some of them in subfolder and add it's name in `src="subfolder/myfilename.zip"`)
