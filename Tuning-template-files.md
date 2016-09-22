@@ -57,7 +57,7 @@ h1{
 What will happen whith this scss code:
 
 1. First, macros `%main_color%`, `%main_bg%`,  `%color_h1%` will be substituted by color codes from chosen "color schema"
-(And of cource, all other %var_name% macros that defined in your "vars" will be handled too !)
+(And of course, all other `%var_name%` macros that defined in your "vars" will be handled too !)
 2. As this template file has a "scss" extension, next action will be a compiling by SCSS compiler attached to program.
 3. Finally, text content will be saved to the output file with extension "css"
 
