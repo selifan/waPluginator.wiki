@@ -28,12 +28,12 @@ To achieve that, make a code like this:
    ...
 #ENDIF
 ```
-As you see, variable text_block_02 is used in #IF macro to define whether to create this block or no,
+As you see, variable text_block_02 is used in #IF macro to define whether to create this block or not,
 and the same var (surrounded by "%") placed somewhere in code to insert text entered in designer.
 
 ## Example 2
 
-We have a sccs file (SASS source that should be compiled to css). In our template we use a color schemes and we want a colors from shosen scheme
+We have a sccs file (source that should be compiled to css). In our template we use a color schemes and we want a colors from shosen scheme
 to be placed as "sccs variables" to be processed later by scss compiler. 
 
 ```css
@@ -56,8 +56,8 @@ h1{
 ```
 What will happen whith this scss code:
 
-1. First, macros %main_color%, %main_bg%,  %color_h1% will be substituted by color codes from chosen "color schema"
+1. First, macros `%main_color%`, `%main_bg%`,  `%color_h1%` will be substituted by color codes from chosen "color schema"
 (And of cource, all other %var_name% macros that defined in your "vars" will be handled too !)
 2. As this template file has a "scss" extension, next action will be a compiling by SCSS compiler attached to program.
-3. Final text content will be saved to output file (with extension .css)
+3. Finally, text content will be saved to the output file with extension "css"
 
