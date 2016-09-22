@@ -1,4 +1,4 @@
-# Structure of waPluginator.xml
+# waPluginator.xml structure
 
 Here is an example of main configuration file waPluginator.xml :
 
@@ -93,7 +93,7 @@ Section **template** has a following attributes and sub-sections:
 * **title** attribute is a short title that yoo'll see in "template type" select field on designer form. If omitted or empty, **basename** will be used as title.
 * **src** attibute defines a zip file (or subdirectory name) that contains all template files. If zip file name is exactly equal to "basename" plus ".zip" (or subfolder named exactly as "basename), it can be omitted.
 
-If "src" attrubute omitted, program first checks for "{basename}.zip file, and if it does not exist, looks for subdirectory {basename} in waPluginator directory.
+If `src` attrubute omitted, program first checks for **{basename}.zip** file, and if no zip, it looks for subdirectory **{basename}** in waPluginator directory.
 
 
   **Attention**: if defined zip file is missed, generation will obviously fail. All zip files must be placed in one folder with waPluginator.php
