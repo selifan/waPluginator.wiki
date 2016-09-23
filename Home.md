@@ -34,7 +34,9 @@ Current module placed in "lib" subfolder here.
 * Don't forget to add one of **jquery** versions in your html code (any version from 1.10 to 2.x must be OK).
 jQuery version 2.2 included in demo/ durectory of this distributive.
 * Add js script as_jsfunclib.js to your HTML code. It is used for DOM mainpulation in designer form and conversation with server by AJAX calls. Script can be found in **demo/** directory.
+
 ## Using example
+
 ```php
 include_once('waPluginator/waPluginator.php');
 waPluginator::setBaseUri('./yourpage.php');
