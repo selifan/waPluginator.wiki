@@ -44,8 +44,8 @@ waPluginator::autoLocalize();
 waPluginator::setOptions(array(
         'appname' =>'Your application name'
        ,'author' =>'My Name'
-       ,'email' =>'Myemail [at] acme.com'
-       ,'link' =>'http://www.yoursite.com'
+       ,'email' =>'Myemail [at] company.com'
+       ,'link' =>'http://www.company.com'
     )
 );
 $params = array_merge($_GET,$_POST);
