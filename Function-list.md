@@ -62,3 +62,8 @@ As a parameter you can pass a language id : `waPluginator::setLocalization('fr')
 must exist in waPluginator directory)
 
 Or you can create associative array with all strings and pass it as a parameter.
+
+## setOutputFolder
+
+By defualt all generated files are saved inside "plugins/" subdirectory in current dir.
+To change it, call `waPluginatr::setOutputFolder($path) with a new target path ("myfolder/" for example)
