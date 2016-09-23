@@ -39,13 +39,13 @@ jQuery version 2.2 included in demo/ durectory of this distributive.
 
 ```php
 include_once('waPluginator/waPluginator.php');
-// waPluginator::setBaseUri('./backend.php'); // use it if you have separated backend module.
+// waPluginator::setBaseUri('./backend.php'); // USe it if you have your own backend module
 waPluginator::autoLocalize();
 waPluginator::setOptions(array(
         'appname' =>'Your application name'
        ,'author' =>'My Name'
-       ,'email' =>'Myemail [at] company.com'
-       ,'link' =>'http://www.company.com'
+       ,'email' =>'Myemail [at] acme.com'
+       ,'link' =>'http://www.yoursite.com'
     )
 );
 $params = array_merge($_GET,$_POST);
@@ -59,4 +59,13 @@ else {
     app::appendHtml(waPluginator::designerForm(true));
     app::finalize();
 }
+```
+
+When you press "generate", waPluginator processes all files in chosen templates, generates "output" versions
+and saves your values entered in designer under a chosen "class name" id.
+When you open designer next time and enter the same class name, these values will be restored in the form.
+TwaPluginator saves them in file **cfg/waPluginator.data**, in current directory. 
+If for some reason you want to use another directory as a "cfg folder", just change it :
+```php
+waPluginator::$FOLDER_OUTPUT = '../myfolder/';
 ```
