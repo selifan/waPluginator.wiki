@@ -1,7 +1,5 @@
 **waPluginator** is a tool for processing a sets of files to create a "stub" for further work -
 it can be initial set of files of a new module (or plugin) in your application, or a complete page
-(landing page for**waPluginator** is a tool for processing a sets of files to create a "stub" for further work -
-it can be initial set of files of a new module (or plugin) in your application, or a complete page
 (landing page for example) to publish in your site.
 
 Before using **waPluginator**, you will have to define a set of templates:
@@ -32,7 +30,7 @@ Current module placed in "lib" subfolder here.
 * Download current version of waPluginator and install it in current folder of your project or one of folders listed in "include_path"
 * If you're planning to use scss source files and want them to be compiled to css, you have to download current version of scssphp PHP library from [github](https://github.com/leafo/scssphp) and install it into scssphp subfolder in one of folders listed in "include_path", so this code will work: `include_once("scssphp/scss.inc.php")`
 * If you're planning to use less source files and want them to be compiled to css, you have to download current version of lessc.inc.php library from [github](https://github.com/leafo/lessphp) and copy it in one of folders listed in "include_path", so this code will work: `include_once("lessc.inc.php")`
-* In your code add a command `include_once("waPluginator/waPluginator.php")`
+* In your code add a command `include_once("waPluginator.php")`
 * Don't forget to add one of **jquery** versions in your html code (any version from 1.10 to 2.x must be OK).
 jQuery version 2.2 included in demo/ durectory of this distributive.
 * Add js script as_jsfunclib.js to your HTML code. It is used for AJAX restoring previously used variable values and putting them to form fields. Script can be found in **demo/** directory.
