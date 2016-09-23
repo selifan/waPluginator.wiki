@@ -54,7 +54,7 @@ h1{
  color: $color_h1;
 }
 ```
-What will happen whith this scss code:
+What will happen with this scss code:
 
 1. First, macros `%main_color%`, `%main_bg%`,  `%color_h1%` will be substituted by color codes from chosen "color schema"
 (And of course, all other `%var_name%` macros that defined in your "vars" will be handled too !)
