@@ -65,5 +65,5 @@ Or you can create associative array with all strings and pass it as a parameter.
 
 ## setOutputFolder
 
-By defualt all generated files are saved inside "plugins/" subdirectory in current dir.
+By default all generated files are saved inside "plugins/" subdirectory in the current dir.
 To change it, call `waPluginatr::setOutputFolder($path) with a new target path ("myfolder/" for example)
