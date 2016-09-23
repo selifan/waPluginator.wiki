@@ -23,5 +23,5 @@ All other files will be just copied as is from source to destination directory.
 If you need other files to be processed, add their extensions by calling `addSourceFileType($ext)`
 (This is not needed for files that will be compiled by registered compilers - see [compilers](compilers) page).
 
-waPluginator use code preprocessor (latest version can be found in a [github repository](https://github.com/selifan/CodePreprocessor)
+waPluginator uses code preprocessor (latest version can be found in a [github repository](https://github.com/selifan/CodePreprocessor)
 Current module placed in "lib" subfolder here.
