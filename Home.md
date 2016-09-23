@@ -64,7 +64,7 @@ else {
 When you press "generate", waPluginator processes all files in chosen templates, generates "output" versions
 and saves your values entered in designer under a chosen "class name" id.
 When you open designer next time and enter the same class name, these values will be restored in the form.
-TwaPluginator saves them in file **cfg/waPluginator.data**, in current directory. 
+waPluginator saves them in file **cfg/waPluginator.data**, in current directory. 
 If for some reason you want to use another directory as a "cfg folder", just change it :
 ```php
 waPluginator::$FOLDER_OUTPUT = '../myfolder/';
