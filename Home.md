@@ -1,5 +1,7 @@
 **waPluginator** is a tool for processing a sets of files to create a "stub" for further work -
 it can be initial set of files of a new module (or plugin) in your application, or a complete page
+(landing page for**waPluginator** is a tool for processing a sets of files to create a "stub" for further work -
+it can be initial set of files of a new module (or plugin) in your application, or a complete page
 (landing page for example) to publish in your site.
 
 Before using **waPluginator**, you will have to define a set of templates:
@@ -33,7 +35,7 @@ Current module placed in "lib" subfolder here.
 * In your code add a command `include_once("waPluginator/waPluginator.php")`
 * Don't forget to add one of **jquery** versions in your html code (any version from 1.10 to 2.x must be OK).
 jQuery version 2.2 included in demo/ durectory of this distributive.
-* Add js script as_jsfunclib.js to your HTML code. It is used for DOM mainpulation in designer form and conversation with server by AJAX calls. Script can be found in **demo/** directory.
+* Add js script as_jsfunclib.js to your HTML code. It is used for AJAX restoring previously used variable values and putting them to form fields. Script can be found in **demo/** directory.
 
 ## Using example
 
