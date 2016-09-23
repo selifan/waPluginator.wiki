@@ -39,7 +39,7 @@ jQuery version 2.2 included in demo/ durectory of this distributive.
 
 ```php
 include_once('waPluginator/waPluginator.php');
-waPluginator::setBaseUri('./yourpage.php');
+// waPluginator::setBaseUri('./backend.php'); // use it if you have separated backend module.
 waPluginator::autoLocalize();
 waPluginator::setOptions(array(
         'appname' =>'Your application name'
