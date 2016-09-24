@@ -10,7 +10,7 @@ Before using **waPluginator**, you will have to define a set of templates:
 * Edit waPluginator.xml configuration file. It should contain `<template ... >` block with description of new attached "template".
 
 BTW, you can leave intact configuration xml files waPluginator.xml and colorSchemes.xml as they can be overwritten if you pull latest version from github right in your folder.
-You can create and use your own config files and activate them by `setConfigFile()`, see a description of function setConfigFile() in [function list](Function-list).
+You can create your own config files and activate them by `setConfigFile()`, see a description of function setConfigFile() in [function list](Function-list).
 
 Your set can contain php, html, css, js and other "source" files that will be preprocessed and
 files that will be copied as is (for example, font files and images).
