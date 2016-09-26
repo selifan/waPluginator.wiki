@@ -16,18 +16,24 @@ include_once("zzzParser.php");
 waPluginator::addCompiler('zzz', new zzzParser, "compile", 'yyy');
 ```
 
-OK, now every file with ".zzz" extension will be passed through this compiler and then
+From this moment every file with ".zzz" extension after "standard" preprocessing will be passed through this compiler and then
 saved as ".yyy" output file.
 
 ## addStdCompilers
 
 addStdCompilers() creates compiler objects for **scss** amd **less** files. Source PHP modules must be saved in one
 of "include_path" folders OR you can leave them where you want but you call "include()" by yourself
-and only then perform addStdCompilers().
+and only then perform addStdCompilers():
+
+```php
+include_once("mylib/scssphp/scss.inc.php");
+include_once("mylib/lessc.inc.php");
+waPluginator::addStdCompilers();
+```
 
 ## addSourceFileType
 
-`addSourceFileType($ext) add one new file extension for the files that must be "processed" as tet source file (they can contain macros for
+`addSourceFileType($ext) adds one new file extension for the files that must be "processed" as the source file (they can contain macros for
 substituting with user values and #IF .. #END constructions for code preprocessor)
 
 ## autoLocalize
@@ -42,7 +48,7 @@ If parameter `$buffered` is not empty, html code is not echoed, but returned fro
 ## loadConfig
 
 `loadConfig()` loads configuration from main xml fiule (template and varset definitions) and color schemes.
-Function's called internally and you don't need to call it from your code.
+Function is called internally, so usually you don't need to call it from your code.
 
 ## setBaseUri
 
