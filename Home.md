@@ -68,5 +68,5 @@ When you open designer next time and enter the same class name, these values wil
 To do that, waPluginator saves them in file **cfg/waPluginator.data**, in current directory. 
 If for some reason you want to use another directory as a "cfg folder", just change it :
 ```php
-waPluginator::$FOLDER_OUTPUT = '../myfolder/';
+waPluginator::$FOLDER_CFG = '../myfolder/';
 ```
